@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="overlay hidden"></div>
+    <h1 class="title">Todo App</h1>
+
+    <section class="add-task-container">
+        <form class="add-task-form">
+            <div class="input-field">
+                <label for="name-task">Tarefa:</label>
+                <input id="name-task" class="name-task-input" name="name" required>
+            </div>
+
+            <div class="input-field">
+                <label for="desc-task">Descrição:</label>
+                <input id="desc-task" class="desc-task-input" name="desc">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+        </form>
+    </section>
+
+    <section class="table-container">
+        <table class="task-table">
+            <thead class="task-table-head">
+                <tr>
+                    <th>Tarefa</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="task-table-body" class="task-table-body">
+                <!-- JS -->
+            </tbody>
+        </table>
+    </section>
+
+    <!-- MODAL DE EDIÇÂO -->
+    <div id="edit-modal" class="modal hidden">
+        <h3 class="modal-title">Edição</h3>
+
+        <form class="edit-task-form">
+            <div class="edit-input-field">
+                <label for="name-task">Nova tarefa:</label>
+                <input id="name-task" class="name-task-input" name="name" required>
+            </div>
+
+            <div class="edit-input-field">
+                <label for="desc-task">Descrição:</label>
+                <input id="desc-task" class="desc-task-input" name="desc">
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-action="edit-confirm">Editar</button>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Cancelar</button>
+        </form>
+    </div>
+
+    <!-- MODAL DE REMOÇÃO -->
+    <div id="delete-modal" class="modal hidden">
+        <h3 class="modal-title">Confirmar remoção</h3>
+
+        <button class="btn btn-primary" data-action="delete">Remover</button>
+        <button class="btn btn-secondary" data-action="close-modal">Cancelar</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
